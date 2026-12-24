@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="term page">
+<div class="ln"><span class="u">{{ site.Params.user }}@{{ site.Params.host }}</span>:<span class="pa">~</span>$ cd {{ .RelPermalink }}</div>
+<div class="ln err">msh: cd: no such file or directory</div>
+<div class="ln"><a href="{{ "" | relURL }}">cd ~</a></div>
+</div>
+{{ end }}

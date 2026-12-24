@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d0a">
+<title>{{ site.Params.user }}@{{ site.Params.host }}</title>
+<meta name="description" content="{{ site.Params.description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{{ "css/term.css" | relURL }}">
+</head>
+<body>
+{{ block "main" . }}{{ end }}
+</body>
+</html>

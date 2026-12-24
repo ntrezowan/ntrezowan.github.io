@@ -1,0 +1,1 @@
+{{- range hugo.Data.site.languages }}{{ $n := int (math.Round (div (float .level) 10)) }}{{ printf "%-18s%s%s %d%%\n" .name (strings.Repeat $n "▋") (strings.Repeat (sub 10 $n) "░") (int .level) }}{{ end -}}

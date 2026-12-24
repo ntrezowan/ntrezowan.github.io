@@ -1,0 +1,1 @@
+{{- range hugo.Data.site.social }}{{ printf "%-14s%s\n" (print .name ":") .url }}{{ end -}}

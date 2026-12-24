@@ -1,0 +1,61 @@
+baseURL = "https://ntrezowan.github.io/"
+locale = "en-us"
+title = "newuser@multivac"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "section", "page", "rss", "sitemap"]
+
+[params]
+  description = "Rez Haque's Resume"
+  user = "newuser"
+  host = "multivac"
+
+[outputFormats.whois]
+  mediaType = "text/plain"
+  baseName = "whois"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.social]
+  mediaType = "text/plain"
+  baseName = "social"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.work]
+  mediaType = "text/plain"
+  baseName = "work"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.education]
+  mediaType = "text/plain"
+  baseName = "education"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.resume]
+  mediaType = "text/markdown"
+  baseName = "resume"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.skills]
+  mediaType = "text/plain"
+  baseName = "skills"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.softskills]
+  mediaType = "text/plain"
+  baseName = "softskills"
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.languages]
+  mediaType = "text/plain"
+  baseName = "languages"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["html", "whois", "social", "work", "education", "skills", "softskills", "languages", "resume"]

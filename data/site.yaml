@@ -1,0 +1,75 @@
+# Everything the site prints comes from this file. Edit it and `hugo server` reloads.
+# Empty lists are hidden. Work entries can take an optional `summary:` line.
+whois:
+  name: Rez Haque
+  profession: IT
+  location: "23°28'N 91°10'E"
+  homepage: https://ntrezowan.github.io
+  quote: Actually, I am Bertrand Russell and I would never die for my beliefs because I might be wrong.
+
+social:
+  - name: Linkedin
+    url: https://www.linkedin.com/in/ntrezowan
+  - name: Github
+    url: https://github.com/ntrezowan
+
+work:
+  - title: Technology Specialist
+    org: Florida State University
+    place: Florida
+    from: February 2018
+    to: Present
+    summary: ""
+  - title: Systems Programmer
+    org: Department of Highway Safety and Motor Vehicles
+    place: Florida
+    from: October 2016
+    to: February 2018
+  - title: Systems Administrator
+    org: Florida State University
+    place: Florida
+    from: May 2014
+    to: August 2016
+  - title: Network Engineer
+    org: Southeast Bank Limited
+    place: Dhaka
+    from: May 2010
+    to: June 2012
+  - title: Support Engineer
+    org: Telnet Communication Limited
+    place: Dhaka
+    from: May 2008
+    to: April 2010
+
+education:
+  - degree: MS in Computer Science
+    year: "2016"
+  - degree: BS in Computer Engineering
+    year: "2007"
+
+# level: 0-100, drawn as a bar like the old site
+skills:
+  - name: Linux
+    level: 70
+  - name: Windows
+    level: 50
+  - name: Networking
+    level: 70
+  - name: Troubleshooting
+    level: 80
+
+softskills:
+  - name: Teamwork
+    level: 90
+  - name: Communication
+    level: 80
+  - name: Self-Motivated
+    level: 90
+
+languages:
+  - name: Bangla
+    level: 95
+  - name: English
+    level: 80
+
+projects: []

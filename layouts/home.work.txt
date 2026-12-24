@@ -1,0 +1,1 @@
+{{- range $i, $w := hugo.Data.site.work }}{{ if $i }}{{ "\n" }}{{ end }}{{ printf "%s\n%s, %s\n%s - %s\n" .title .org .place .from .to }}{{ with .summary }}{{ printf "%s\n" . }}{{ end }}{{ end -}}

@@ -1,0 +1,7 @@
+{{- with hugo.Data.site.whois -}}
+{{- with .name }}{{ printf "%-14s%s\n" "Name:" . }}{{ end -}}
+{{- with .profession }}{{ printf "%-14s%s\n" "Profession:" . }}{{ end -}}
+{{- with .location }}{{ printf "%-14s%s\n" "Location:" . }}{{ end -}}
+{{- with .homepage }}{{ printf "%-14s%s\n" "Homepage:" . }}{{ end -}}
+{{- with .quote }}{{ printf "\n%s\n" . }}{{ end -}}
+{{- end -}}

@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{- $me := hugo.Data.site }}
+<div class="term" id="term" data-user="{{ site.Params.user }}" data-host="{{ site.Params.host }}">
+<script type="application/json" class="fs">{{ dict "me" $me "base" ("" | relURL) | jsonify | safeJS }}</script>
+<div class="out" aria-live="polite"></div>
+<form class="line" autocomplete="off"><label class="ps" for="cmd"></label><input id="cmd" class="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form>
+<noscript>
+{{- with $me.whois }}
+<p>{{ .name }} · {{ .profession }}</p>
+<p>{{ .quote }}</p>
+{{- end }}
+{{- with $me.work }}
+<p>work</p><ul>{{ range . }}<li>{{ .title }}, {{ .org }}, {{ .place }} ({{ .from }} – {{ .to }})</li>{{ end }}</ul>
+{{- end }}
+{{- with $me.education }}
+<p>education</p><ul>{{ range . }}<li>{{ .degree }}, {{ .year }}</li>{{ end }}</ul>
+{{- end }}
+{{- with $me.social }}
+<ul>{{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}</ul>
+{{- end }}
+<p><a href="{{ "resume.md" | relURL }}">resume</a></p>
+</noscript>
+</div>
+<script src="{{ "js/term.js" | relURL }}" defer></script>
+{{ end }}

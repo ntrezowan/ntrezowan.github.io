@@ -1,0 +1,1 @@
+{{- range $i, $e := hugo.Data.site.education }}{{ if $i }}{{ "\n" }}{{ end }}{{ printf "%s\n%s\n" .degree .year }}{{ end -}}
