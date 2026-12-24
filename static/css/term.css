@@ -1,7 +1,7 @@
 :root{--bg:#0b0d0a;--fg:#c8d0c3;--dim:#6c7667;--u:#7ee787;--pa:#79c0ff;--acc:#f0b35a;--err:#ff7b72;--mv:#f2f5ef;--code:#12160f}
 *{box-sizing:border-box}
 html{background:var(--bg);color:var(--fg)}
-body{margin:0;font:15px/1.6 "IBM Plex Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;-webkit-text-size-adjust:100%}
+body{margin:0;font:14px/1.6 "IBM Plex Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;-webkit-text-size-adjust:100%}
 ::selection{background:var(--u);color:var(--bg)}
 .term{max-width:980px;margin:0 auto;padding:1.25rem 1rem 4rem;min-height:100vh;cursor:text}
 .term.page{cursor:auto}

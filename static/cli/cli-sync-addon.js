@@ -33,21 +33,21 @@
         loginBtn.id = 'cliSyncLoginBtn';
         loginBtn.textContent = '☁️ Login';
         loginBtn.onclick = showLoginModal;
-        loginBtn.style.cssText = 'background: #689d6a; color: #ebdbb2; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-family: IBM Plex Mono, monospace; font-size: 13px; font-weight: 600;';
+        loginBtn.style.cssText = 'background: #689d6a; color: #ebdbb2; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-family: IBM Plex Mono, monospace; font-size: 14px; font-weight: 600;';
 
         // Push button
         const pushBtn = document.createElement('button');
         pushBtn.id = 'cliSyncPushBtn';
         pushBtn.textContent = '↑ Push';
         pushBtn.onclick = pushNow;
-        pushBtn.style.cssText = 'background: #689d6a; color: #ebdbb2; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-family: IBM Plex Mono, monospace; font-size: 13px; font-weight: 600; display: none;';
+        pushBtn.style.cssText = 'background: #689d6a; color: #ebdbb2; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-family: IBM Plex Mono, monospace; font-size: 14px; font-weight: 600; display: none;';
 
         // Pull button
         const pullBtn = document.createElement('button');
         pullBtn.id = 'cliSyncPullBtn';
         pullBtn.textContent = '↓ Pull';
         pullBtn.onclick = pullNow;
-        pullBtn.style.cssText = 'background: #689d6a; color: #ebdbb2; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-family: IBM Plex Mono, monospace; font-size: 13px; font-weight: 600; display: none;';
+        pullBtn.style.cssText = 'background: #689d6a; color: #ebdbb2; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-family: IBM Plex Mono, monospace; font-size: 14px; font-weight: 600; display: none;';
 
         syncContainer.appendChild(loginBtn);
         syncContainer.appendChild(pushBtn);
@@ -61,7 +61,7 @@
         if (stats) {
             const syncStatus = document.createElement('span');
             syncStatus.id = 'cliSyncStatus';
-            syncStatus.style.cssText = 'font-size: 11px; color: #928374; margin-left: 20px;';
+            syncStatus.style.cssText = 'font-size: 14px; color: #928374; margin-left: 20px;';
             stats.appendChild(syncStatus);
         }
 
@@ -79,17 +79,17 @@
         modalContent.style.cssText = 'background: #282828; border: 2px solid #504945; border-radius: 8px; padding: 24px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto;';
         modalContent.innerHTML = `
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h2 style="color: #fabd2f; font-size: 18px; margin: 0;">Login to GitHub</h2>
+                <h2 style="color: #fabd2f; font-size: 14px; margin: 0;">Login to GitHub</h2>
                 <button onclick="window.cliSyncCloseModal()" style="background: #458588; color: #ebdbb2; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">✕</button>
             </div>
-            <p style="margin-bottom: 12px; color: #a89984; font-family: IBM Plex Mono, monospace; font-size: 13px;">Enter your GitHub Personal Access Token to enable sync.</p>
-            <input type="password" id="cliSyncGithubToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" style="width: 100%; padding: 10px; background: #3c3836; border: 1px solid #504945; color: #ebdbb2; border-radius: 4px; font-family: IBM Plex Mono, monospace; margin-bottom: 12px; font-size: 13px;">
-            <p style="font-size: 12px; color: #665c54; margin-bottom: 16px; font-family: IBM Plex Mono, monospace;">Token stored locally. Auto-pulls on login. Get token at <a href="https://github.com/settings/tokens" target="_blank" style="color: #8ec07c;">github.com/settings/tokens</a> (gist scope only)</p>
-            <button onclick="window.cliSyncLogin()" style="background: #689d6a; color: #ebdbb2; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-family: IBM Plex Mono, monospace; font-size: 13px; font-weight: 600;">Login</button>
-            <button onclick="window.cliSyncCloseModal()" style="margin-left: 8px; background: #458588; color: #ebdbb2; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-family: IBM Plex Mono, monospace; font-size: 13px;">Cancel</button>
-            <div style="margin-top: 20px; padding: 12px; background: #3c3836; border-radius: 4px; font-size: 12px; font-family: IBM Plex Mono, monospace;">
+            <p style="margin-bottom: 12px; color: #a89984; font-family: IBM Plex Mono, monospace; font-size: 14px;">Enter your GitHub Personal Access Token to enable sync.</p>
+            <input type="password" id="cliSyncGithubToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" style="width: 100%; padding: 10px; background: #3c3836; border: 1px solid #504945; color: #ebdbb2; border-radius: 4px; font-family: IBM Plex Mono, monospace; margin-bottom: 12px; font-size: 14px;">
+            <p style="font-size: 14px; color: #665c54; margin-bottom: 16px; font-family: IBM Plex Mono, monospace;">Token stored locally. Auto-pulls on login. Get token at <a href="https://github.com/settings/tokens" target="_blank" style="color: #8ec07c;">github.com/settings/tokens</a> (gist scope only)</p>
+            <button onclick="window.cliSyncLogin()" style="background: #689d6a; color: #ebdbb2; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-family: IBM Plex Mono, monospace; font-size: 14px; font-weight: 600;">Login</button>
+            <button onclick="window.cliSyncCloseModal()" style="margin-left: 8px; background: #458588; color: #ebdbb2; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-family: IBM Plex Mono, monospace; font-size: 14px;">Cancel</button>
+            <div style="margin-top: 20px; padding: 12px; background: #3c3836; border-radius: 4px; font-size: 14px; font-family: IBM Plex Mono, monospace;">
                 <strong>Already logged in?</strong><br>
-                <button onclick="window.cliSyncLogout()" style="margin-top: 8px; padding: 6px 12px; font-size: 12px; background: #cc241d; color: #ebdbb2; border: none; border-radius: 4px; cursor: pointer; font-family: IBM Plex Mono, monospace;">Logout</button>
+                <button onclick="window.cliSyncLogout()" style="margin-top: 8px; padding: 6px 12px; font-size: 14px; background: #cc241d; color: #ebdbb2; border: none; border-radius: 4px; cursor: pointer; font-family: IBM Plex Mono, monospace;">Logout</button>
             </div>
         `;
         

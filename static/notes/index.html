@@ -30,7 +30,7 @@
         body.light .tab-close { color: #928374; }
         body.dark .tab-close:hover { color: #d4be98; }
         body.light .tab-close:hover { color: #654735; }
-        button { border: none; color: #282828; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-size: 16px; transition: background-color 0.2s; font-weight: 500; line-height: 1; }
+        button { border: none; color: #282828; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-size: 14px; transition: background-color 0.2s; font-weight: 500; line-height: 1; }
         body.dark button { background: #a9b665; color: #282828; }
         body.dark button:hover { background: #b8bb26; }
         body.light button { background: #98971a; color: #fbf1c7; }
@@ -102,14 +102,14 @@
         body.dark .preview strong { color: #e78a4e; }
         body.light .preview strong { color: #af3a03; }
         .preview em { font-style: italic; }
-        .stats { padding: 4px 12px; font-size: 12px; transition: background-color 0.2s, color 0.2s, border-color 0.2s; display: flex; gap: 16px; align-items: center; }
+        .stats { padding: 4px 12px; font-size: 14px; transition: background-color 0.2s, color 0.2s, border-color 0.2s; display: flex; gap: 16px; align-items: center; }
         body.dark .stats { background: #32302f; color: #a89984; border-top: 1px solid #504945; }
         body.light .stats { background: #f2e5bc; color: #928374; border-top: 1px solid #d5c4a1; }
         .save-indicator { opacity: 0; transition: opacity 0.3s; }
         .save-indicator.show { opacity: 1; }
         body.dark .save-indicator { color: #a9b665; }
         body.light .save-indicator { color: #98971a; }
-        .sync-status { font-size: 11px; }
+        .sync-status { font-size: 14px; }
         .sync-status.synced { color: #a9b665; }
         .sync-status.error { color: #fb4934; }
         .search-panel { padding: 8px 12px; display: none; gap: 8px; align-items: center; transition: background-color 0.2s, border-color 0.2s; flex-wrap: wrap; }
@@ -119,7 +119,7 @@
         .search-input { flex: 1; min-width: 150px; padding: 6px 12px; border: 1px solid; border-radius: 4px; font-size: 14px; }
         body.dark .search-input { background: #3c3836; color: #d4be98; border-color: #504945; }
         body.light .search-input { background: #ebdbb2; color: #654735; border-color: #d5c4a1; }
-        .search-results { font-size: 12px; }
+        .search-results { font-size: 14px; }
         body.dark .search-results { color: #a89984; }
         body.light .search-results { color: #928374; }
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 1000; justify-content: center; align-items: center; }
@@ -144,16 +144,18 @@
         body.light .modal-content code { background: #ebdbb2; color: #b57614; }
         .modal-content p { margin-bottom: 12px; line-height: 1.6; }
         .modal-content ol { margin-left: 20px; line-height: 1.8; }
-        .modal-content input { width: 100%; padding: 10px; border: 1px solid; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; margin-top: 8px; }
+        .modal-content input { width: 100%; padding: 10px; border: 1px solid; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; margin-top: 8px; }
         body.dark .modal-content input { background: #3c3836; color: #d4be98; border-color: #504945; }
         body.light .modal-content input { background: #ebdbb2; color: #654735; border-color: #d5c4a1; }
         .help-close { margin-top: 20px; }
-        .theme-toggle { background: transparent; font-size: 18px; padding: 4px 8px; }
+        .theme-toggle { background: transparent; font-size: 14px; padding: 4px 8px; }
         body.dark .theme-toggle { color: #d4be98; }
         body.light .theme-toggle { color: #654735; }
         body.dark .theme-toggle:hover { background: #3c3836; }
         body.light .theme-toggle:hover { background: #ebdbb2; }
-    </style>
+    
+body { font-size: 14px; }
+</style>
 </head>
 <body class="dark">
     <div class="toolbar">
@@ -220,12 +222,12 @@
                 <li>Copy token and paste below</li>
             </ol>
             <input type="password" id="githubToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
-            <p style="font-size: 12px; margin-top: 8px; color: #928374;">Token stored locally. Auto-pulls on login.</p>
+            <p style="font-size: 14px; margin-top: 8px; color: #928374;">Token stored locally. Auto-pulls on login.</p>
             <button onclick="login()" style="margin-top: 16px;">Login</button>
             <button onclick="closeLoginModal()" style="margin-left: 8px;">Cancel</button>
-            <div style="margin-top: 20px; padding: 12px; background: #3c3836; border-radius: 4px; font-size: 12px;">
+            <div style="margin-top: 20px; padding: 12px; background: #3c3836; border-radius: 4px; font-size: 14px;">
                 <strong>Already logged in?</strong><br>
-                <button onclick="logout()" class="sync-btn" style="margin-top: 8px; padding: 4px 10px; font-size: 12px; background: #cc241d;">Logout</button>
+                <button onclick="logout()" class="sync-btn" style="margin-top: 8px; padding: 4px 10px; font-size: 14px; background: #cc241d;">Logout</button>
             </div>
         </div>
     </div>
@@ -288,7 +290,7 @@
         fontSelect.value = savedFont;
         if (savedFont === 'mono') editor.classList.add('mono');
 
-        const savedFontSize = localStorage.getItem('notes_font_size') || (savedFont === 'mono' ? '15' : '16');
+        const savedFontSize = localStorage.getItem('notes_font_size') || '14';
         fontSizeSelect.value = savedFontSize;
         editor.style.fontSize = savedFontSize + 'px';
         preview.style.fontSize = savedFontSize + 'px';

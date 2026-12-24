@@ -272,3 +272,9 @@ stack falls back to the system monospace font (SF Mono, Menlo, Consolas).
 - Box-drawing and block characters (used by tree, skills bars and neofetch) may not be included in
   Google's IBM Plex Mono files. If they are not, the browser draws them with the fallback
   monospace font; check that columns still line up after any font change.
+
+Text size: 14px everywhere. The terminal page sets it once, in the first `font:` rule of
+static/css/term.css. Each tool page has its own font-size rules, all set to 14px, plus a `body` rule so anything without
+its own size also gets 14px. Notes also has a
+font-size menu (14px to 18px) that remembers your choice in the browser; its default is 14px.
+Markdown headings in the Notes preview stay relative to that size (h1 is 2x).

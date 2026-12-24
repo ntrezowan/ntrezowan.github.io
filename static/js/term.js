@@ -33,13 +33,6 @@
   let busy = false;
   let skip = false;
 
-  // ---------- visit counter (localStorage: no permission prompt; fails silently if blocked) ----------
-  let visits = 1;
-  try {
-    visits = (parseInt(localStorage.getItem('multivac.visits'), 10) || 0) + 1;
-    localStorage.setItem('multivac.visits', String(visits));
-  } catch (e) { visits = 1; }
-
   // ---------- output helpers ----------
   const el = (tag, cls, txt) => {
     const e = document.createElement(tag);
@@ -535,8 +528,8 @@
     line({ t: 'USER       PID  %CPU %MEM  TTY      STAT  START  TIME  COMMAND', c: 'dm' });
     line([{ t: 'ac           1 ' + (answered ? '  0.0' : '100.0') + '    \u221e  hyper0   ' + (answered ? 'Z ' : 'R ') + '    2061       \u221e  ', c: '' },
       { t: answered ? '[ac] <defunct: question answered>' : 'ac --collect-data --question="how can entropy be reversed?"', c: answered ? 'dm' : 'h' }]);
-    line('newuser   ' + lpad(4000 + (visits % 1000), 4) + '   0.0  0.1  ttys000  Ss    ' + hhmmss().slice(0, 5) + '   0:00  -msh');
-    line('newuser   ' + lpad(4001 + (visits % 1000), 4) + '   0.0  0.0  ttys000  R+    ' + hhmmss().slice(0, 5) + '   0:00  ps aux');
+    line('newuser   ' + 4000 + '   0.0  0.1  ttys000  Ss    ' + hhmmss().slice(0, 5) + '   0:00  -msh');
+    line('newuser   ' + 4001 + '   0.0  0.0  ttys000  R+    ' + hhmmss().slice(0, 5) + '   0:00  ps aux');
   }
 
   function df() {
@@ -655,7 +648,7 @@
     let d = line({ t: '> identify user ', c: 'dm' });
     await dots(d, 8, 70);
     d.append(' ' + USER);
-    d = line({ t: '> query: who is ' + USER + '?' + (visits > 1 ? ' (visit ' + visits + ')' : '') + ' ', c: 'dm' });
+    d = line({ t: '> query: who is ' + USER + '?' + ' ', c: 'dm' });
     await dots(d, 14, 70);
     await pause(350);
     line('');
