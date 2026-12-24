@@ -258,3 +258,17 @@ Publish a change:
 Stop a running preview:
 
     pkill -x hugo
+
+## 11. Font
+
+The whole site uses IBM Plex Mono, linked from Google Fonts (weights 400, 700 and 400 italic on the
+terminal page; the tool pages request their own weights). If Google Fonts is unreachable, the font
+stack falls back to the system monospace font (SF Mono, Menlo, Consolas).
+
+- Terminal page and 404: the link tags are in layouts/baseof.html and the font stack is the first
+  `font:` rule in static/css/term.css.
+- Tool pages: each static/<tool>/index.html has its own Google Fonts link and font-family rules.
+  Notes keeps Inter for its "Normal" mode and uses IBM Plex Mono for "Mono" mode.
+- Box-drawing and block characters (used by tree, skills bars and neofetch) may not be included in
+  Google's IBM Plex Mono files. If they are not, the browser draws them with the fallback
+  monospace font; check that columns still line up after any font change.

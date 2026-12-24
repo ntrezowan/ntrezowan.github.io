@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Runbook Checklist</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23458588'/><text x='50' y='50' text-anchor='middle' dy='.35em' font-size='50' fill='%23282828' font-family='Arial,sans-serif' font-weight='bold'>✓</text></svg>">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'JetBrains Mono', monospace; background: #1d2021; color: #ebdbb2; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        body { font-family: 'IBM Plex Mono', monospace; background: #1d2021; color: #ebdbb2; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
         .header { background: #282828; border-bottom: 2px solid #458588; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; flex-shrink: 0; }
         .header h1 { color: #83a598; font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
         .sync-status { font-size: 11px; color: #928374; display: flex; align-items: center; gap: 6px; }
         .sync-status.synced { color: #b8bb26; }
         .sync-status.error { color: #fb4934; }
         .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-        button { background: #458588; color: #ebdbb2; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; transition: all 0.2s; }
+        button { background: #458588; color: #ebdbb2; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; transition: all 0.2s; }
         button:hover { background: #83a598; }
         button:disabled { opacity: 0.4; cursor: not-allowed; }
         .btn-success { background: #98971a; }
@@ -74,7 +74,7 @@
         .step-description { color: #a89984; font-size: 13px; line-height: 1.5; margin-bottom: 10px; }
         .step-command { background: #282828; border: 1px solid #3c3836; border-radius: 4px; padding: 10px; font-size: 12px; color: #d8a657; margin-bottom: 10px; white-space: pre-wrap; word-break: break-all; }
         .step-notes { margin-top: 12px; }
-        .step-notes textarea { width: 100%; background: #3c3836; border: 1px solid #504945; color: #ebdbb2; padding: 10px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; resize: vertical; min-height: 60px; }
+        .step-notes textarea { width: 100%; background: #3c3836; border: 1px solid #504945; color: #ebdbb2; padding: 10px; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; resize: vertical; min-height: 60px; }
         .step-notes textarea:focus { outline: none; border-color: #458588; }
         .step-notes-label { color: #928374; font-size: 11px; margin-bottom: 6px; display: block; }
         .step-timestamp { color: #458588; font-size: 11px; margin-top: 8px; font-weight: 600; }
@@ -87,7 +87,7 @@
         .modal-header h2 { color: #fabd2f; font-size: 18px; }
         .form-group { margin-bottom: 16px; }
         .form-group label { display: block; color: #928374; font-size: 13px; margin-bottom: 6px; font-weight: 600; }
-        .form-group input, .form-group textarea { width: 100%; background: #3c3836; border: 1px solid #504945; color: #ebdbb2; padding: 10px 12px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+        .form-group input, .form-group textarea { width: 100%; background: #3c3836; border: 1px solid #504945; color: #ebdbb2; padding: 10px 12px; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
         .form-group textarea { min-height: 80px; resize: vertical; }
         .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #458588; }
         .form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
@@ -99,7 +99,7 @@
         .stats { padding: 8px 20px; background: #282828; border-top: 1px solid #3c3836; font-size: 12px; color: #928374; display: flex; gap: 20px; flex-shrink: 0; }
         .shortcut-hint { font-size: 11px; color: #665c54; margin-top: 16px; padding: 12px; background: #282828; border-radius: 4px; }
         .help-text { font-size: 11px; color: #665c54; margin-top: 6px; line-height: 1.4; }
-        .code-inline { background: #3c3836; padding: 2px 6px; border-radius: 3px; font-family: monospace; color: #d8a657; }
+        .code-inline { background: #3c3836; padding: 2px 6px; border-radius: 3px; font-family: IBM Plex Mono, monospace; color: #d8a657; }
         ::-webkit-scrollbar { width: 10px; height: 10px; }
         ::-webkit-scrollbar-track { background: #1d2021; }
         ::-webkit-scrollbar-thumb { background: #504945; border-radius: 5px; }
@@ -144,7 +144,7 @@
         <div class="modal-content">
             <div class="modal-header"><h2>Login to GitHub</h2><button onclick="closeModal('loginModal')">✕</button></div>
             <p style="margin-bottom: 12px; color: #a89984;">Enter your GitHub Personal Access Token to enable sync.</p>
-            <input type="password" id="githubToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" style="width: 100%; padding: 10px; background: #3c3836; border: 1px solid #504945; color: #ebdbb2; border-radius: 4px; font-family: 'JetBrains Mono', monospace; margin-bottom: 12px;">
+            <input type="password" id="githubToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" style="width: 100%; padding: 10px; background: #3c3836; border: 1px solid #504945; color: #ebdbb2; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; margin-bottom: 12px;">
             <p style="font-size: 12px; color: #665c54; margin-bottom: 16px;">Token stored locally. Auto-pulls on login. Get token at <a href="https://github.com/settings/tokens" target="_blank" style="color: #8ec07c;">github.com/settings/tokens</a> (gist scope only)</p>
             <button onclick="login()">Login</button>
             <button onclick="closeModal('loginModal')" style="margin-left: 8px;">Cancel</button>
