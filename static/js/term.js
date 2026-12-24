@@ -87,7 +87,9 @@
   const plain = (parts) => (Array.isArray(parts) ? parts : [parts]).map((p) => (p == null ? '' : typeof p === 'string' ? p : p.t)).join('');
   const show = (lines) => lines.forEach((l) => line(l));
   const err = (msg) => line({ t: msg, c: 'err' });
-  const scroll = () => inp.scrollIntoView({ block: 'nearest' });
+  const scroll = () => {
+    try { inp.scrollIntoView({ block: 'nearest' }); } catch (e) { window.scrollTo(0, document.documentElement.scrollHeight); }
+  };
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const fast = () => skip || REDUCE;
@@ -637,6 +639,11 @@
 
   // ---------- boot ----------
   async function boot() {
+    try { await bootSteps(); }
+    catch (e) { line({ t: 'boot error: ' + ((e && e.message) || e), c: 'err' }); }
+    finally { busy = false; skip = false; root.classList.remove('off'); inp.placeholder = 'help'; setPS(); }
+  }
+  async function bootSteps() {
     busy = true;
     root.classList.add('off');
     out.replaceChildren();
