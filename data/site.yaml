@@ -2,8 +2,8 @@
 # Empty lists are hidden. Work entries can take an optional `summary:` line.
 whois:
   name: Rez Haque
-  profession: Platform Engineer
-  location: Florida, USA
+  profession: IT
+  location: "23°28'N 91°10'E"
   homepage: https://ntrezowan.github.io
   quote: Actually, I am Bertrand Russell and I would never die for my beliefs because I might be wrong.
 
@@ -19,10 +19,7 @@ work:
     place: Florida
     from: February 2018
     to: Present
-    summary: >-
-      Help run production OpenShift (ROSA) on AWS, deliver platform services
-      with Terraform and Argo CD, and manage F5 BIG-IP, Dynatrace monitoring
-      for F5, and Automic workload automation.
+    summary: ""
   - title: Systems Programmer
     org: Department of Highway Safety and Motor Vehicles
     place: Florida
@@ -50,35 +47,29 @@ education:
   - degree: BS in Computer Engineering
     year: "2007"
 
-# plain lists, one item per line
+# level: 0-100, drawn as a bar like the old site
 skills:
-  - OpenShift (ROSA)
-  - AWS
-  - Terraform
-  - Argo CD
-  - Ansible
-  - F5 BIG-IP/F5OS
-  - Dynatrace
-  - Docker
-  - Linux
+  - name: Linux
+    level: 70
+  - name: Windows
+    level: 50
+  - name: Networking
+    level: 70
+  - name: Troubleshooting
+    level: 80
 
 softskills:
-  - Teamwork
-  - Communication
-  - Self-Motivated
+  - name: Teamwork
+    level: 90
+  - name: Communication
+    level: 80
+  - name: Self-Motivated
+    level: 90
 
 languages:
-  - Bangla
-  - English
+  - name: Bangla
+    level: 95
+  - name: English
+    level: 80
 
-# name and url are required, desc is optional
-projects:
-  - name: f5-ihealth-api
-    url: https://github.com/ntrezowan/f5-ihealth-api
-    desc: Postman collection for the F5 iHealth API
-  - name: workspace01-firefox
-    url: https://github.com/ntrezowan/workspace01-firefox
-    desc: single-window workspace manager for Firefox
-  - name: workspace01-chrome
-    url: https://github.com/ntrezowan/workspace01-chrome
-    desc: single-window workspace manager for Chrome
+projects: []

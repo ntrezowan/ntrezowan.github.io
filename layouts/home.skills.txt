@@ -1,1 +1,1 @@
-{{- range hugo.Data.site.skills }}{{ printf "%s\n" . }}{{ end -}}
+{{- range hugo.Data.site.skills }}{{ $n := int (math.Round (div (float .level) 10)) }}{{ printf "%-18s%s%s %d%%\n" .name (strings.Repeat $n "▋") (strings.Repeat (sub 10 $n) "░") (int .level) }}{{ end -}}
