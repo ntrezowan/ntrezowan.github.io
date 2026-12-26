@@ -150,18 +150,9 @@
       return L;
     },
   };
-  const isBars = (v) => Array.isArray(v) && v.length > 0 && v.every((x) => x && x.name != null && x.level != null);
-  function bars(v) {
-    return [''].concat(v.map((x) => {
-      const lv = Math.max(0, Math.min(100, Number(x.level) || 0));
-      const n = Math.round(lv / 10);
-      return [{ t: pad(String(x.name), 18), c: 'dm' }, { t: '\u258b'.repeat(n), c: 'u' }, { t: '\u2591'.repeat(10 - n), c: 'dm' }, ' ' + lv + '%'];
-    }), ['']);
-  }
   function renderSection(key) {
     const v = me[key];
     if (R[key]) return R[key](v);
-    if (isBars(v)) return bars(v);
     if (Array.isArray(v)) {
       return [''].concat(v.map((x) => {
         if (typeof x === 'string') return x;

@@ -70,7 +70,8 @@ Keep `hugo server` running. It watches the folder and reloads on every save.
 - social links: `social`
 - a job: `work`, then `resume`
 - a degree: `education`, then `resume`
-- a skill, soft skill or language: `skills`, `softskills`, `languages` (bars follow `level`)
+- a skill, soft skill or language: `skills`, `softskills`, `languages`, then `resume`
+- a project: `projects`
 - anything: `ls` lists every section you filled in; `resume` renders the full page
 
 ### After a code change
@@ -97,7 +98,8 @@ git and is safe to delete.
 - Keep the same keys; change only values.
 - Every list is optional. An empty list, such as `projects: []`, hides that section everywhere.
 - A job accepts an optional `summary:` line, shown in `work` and `resume`.
-- Skills, soft skills and languages use `level: 0-100`, drawn as ten blocks.
+- Skills, soft skills and languages are plain lists, one item per line.
+- A project needs `name` and `url`; `desc` is optional.
 - Quote values that contain a colon or start with a symbol, as `location` does.
 - Indent with spaces, never tabs. YAML errors print the line number in the Hugo window.
 
@@ -269,7 +271,7 @@ stack falls back to the system monospace font (SF Mono, Menlo, Consolas).
   `font:` rule in static/css/term.css.
 - Tool pages: each static/<tool>/index.html has its own Google Fonts link and font-family rules.
   Notes keeps Inter for its "Normal" mode and uses IBM Plex Mono for "Mono" mode.
-- Box-drawing and block characters (used by tree, skills bars and neofetch) may not be included in
+- Box-drawing and block characters (used by tree and neofetch) may not be included in
   Google's IBM Plex Mono files. If they are not, the browser draws them with the fallback
   monospace font; check that columns still line up after any font change.
 

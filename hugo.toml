@@ -5,7 +5,7 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "section", "page", "rss", "sitemap"]
 
 [params]
-  description = "Rez Haque's Resume"
+  description = "Rez Haque, platform engineer: OpenShift on AWS, Terraform, Argo CD, F5 BIG-IP"
   user = "newuser"
   host = "multivac"
 
