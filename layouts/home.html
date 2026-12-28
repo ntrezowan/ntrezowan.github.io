@@ -1,7 +1,9 @@
 {{ define "main" }}
 {{- $me := hugo.Data.site }}
+{{- $posts := slice }}
+{{- with site.GetPage "/blog" }}{{ range .RegularPages.ByDate.Reverse }}{{ $posts = $posts | append (dict "date" (.Date.Format "2006-01-02") "title" .Title "url" .RelPermalink) }}{{ end }}{{ end }}
 <div class="term" id="term" data-user="{{ site.Params.user }}" data-host="{{ site.Params.host }}">
-<script type="application/json" class="fs">{{ dict "me" $me "base" ("" | relURL) | jsonify | safeJS }}</script>
+<script type="application/json" class="fs">{{ dict "me" $me "posts" $posts "base" ("" | relURL) | jsonify | safeJS }}</script>
 <div class="out" aria-live="polite"></div>
 <form class="line" autocomplete="off"><label class="ps" for="cmd"></label><input id="cmd" class="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form>
 <noscript>

@@ -284,7 +284,8 @@ Markdown headings in the Notes preview stay relative to that size (h1 is 2x).
 ## 12. Blog
 
 Posts live in `content/blog/` and are published at `/blog/<file name>/`. A post with images is a
-folder holding `index.md` and its images. The terminal links to the index with the `blog` command.
+folder holding `index.md` and its images. In the terminal it is the folder
+`blog/`: `ls blog` lists the posts, and `cd blog` or `blog` opens the index.
 
 - Each post has a `draft:` line. `draft: false` publishes it, `draft: true` keeps it and its
   images off the site. Drafts are still visible to anyone who can read this repository.

@@ -245,6 +245,10 @@
   }
 
   const DEV = ['entropy', 'null'];
+  const BLOG = 'blog';
+  const posts = Array.isArray(D.posts) ? D.posts : [];
+  const blogLink = { t: BLOG + '/', c: 'dir', href: BASE + 'blog/' };
+  const openBlog = () => { line({ t: 'opening ~/blog ...', c: 'dm' }); window.location.assign(BASE + 'blog/'); };
 
   function find(p) {
     const s = String(p || '').trim()
@@ -253,6 +257,7 @@
     if (s === '/dev') return '/dev';
     if (/^\/dev\//.test(s) && DEV.indexOf(s.slice(5)) >= 0) return s;
     if (s === RESUME) return RESUME;
+    if (s === BLOG) return BLOG;
     return files.indexOf(s) >= 0 ? s : null;
   }
 
@@ -299,18 +304,18 @@
   });
   files.filter((k) => k !== 'whois').forEach((k) => def(k, 'about', 'cat ' + k, () => show(renderSection(k))));
   def('resume', 'about', 'full resume', () => show(renderMd(resumeMd())));
-  def('blog', 'about', 'old posts, 2007 to 2019', () => line([{ t: 'blog: ', c: 'dm' }, { t: BASE + 'blog/', href: BASE + 'blog/' }, { t: '  (click to open)', c: 'dm' }]));
+  def('blog', 'about', 'old posts, 2007 to 2019 (same as cd blog)', openBlog);
   def('less', 'files', '', (a) => C.cat.f(a.length ? a : [RESUME]), true);
   def('more', 'files', '', (a) => C.cat.f(a.length ? a : [RESUME]), true);
   def('glow', 'files', '', (a) => C.cat.f(a.length ? a : [RESUME]), true);
 
   // files
   function lsRow(n, dir) {
-    const d = dir || n === '.' || n === '..';
+    const d = dir || n === '.' || n === '..' || n === BLOG;
     const sz = d ? 4096 : n.indexOf('/dev/') === 0 ? 0 : n === RESUME ? resumeMd().length : size(n);
     const name = n.indexOf('/dev/') === 0 ? n.slice(5) : n;
     line([{ t: (d ? 'drwxr-xr-x' : n.indexOf('/dev/') === 0 ? 'crw-rw-rw-' : '-rw-r--r--') + '  1 ' + (n.indexOf('/dev/') === 0 ? 'ac      ac     ' : USER + ' ' + USER) + ' ' + lpad(sz, 5) + '  ', c: 'dm' },
-      d ? { t: name, c: 'dir' } : { t: name, cmd: 'cat ' + n }]);
+      n === BLOG ? blogLink : d ? { t: name, c: 'dir' } : { t: name, cmd: 'cat ' + n }]);
   }
   def('ls', 'files', 'list files (-l long, -a all)', (a) => {
     const flags = a.filter((x) => x[0] === '-').join('');
@@ -327,14 +332,18 @@
         if (long) { line({ t: 'total ' + devs.length, c: 'dm' }); devs.forEach((d) => lsRow(d)); return; }
         return line(devs.reduce((acc, d, i) => acc.concat(i ? ['   '] : [], [{ t: d.slice(5), cmd: 'cat ' + d }]), []));
       }
+      if (k === BLOG) {
+        if (long) line({ t: 'total ' + posts.length, c: 'dm' });
+        return posts.forEach((p) => line([{ t: p.date + '  ', c: 'dm' }, { t: p.title, href: p.url }]));
+      }
       if (k !== '~') return long ? lsRow(k) : line({ t: k.replace(/^\/dev\//, ''), cmd: 'cat ' + k });
-      const names = (all ? ['.', '..'] : []).concat(files, [RESUME]);
+      const names = (all ? ['.', '..'] : []).concat([BLOG], files, [RESUME]);
       if (long) {
         line({ t: 'total ' + names.length, c: 'dm' });
         names.forEach((n) => lsRow(n));
         return;
       }
-      line(names.reduce((acc, n, i) => acc.concat(i ? ['   '] : [], [n === '.' || n === '..' ? { t: n, c: 'dir' } : { t: n, cmd: 'cat ' + n }]), []));
+      line(names.reduce((acc, n, i) => acc.concat(i ? ['   '] : [], [n === BLOG ? blogLink : n === '.' || n === '..' ? { t: n, c: 'dir' } : { t: n, cmd: 'cat ' + n }]), []));
     });
   });
   def('ll', 'files', 'alias for ls -la', (a) => C.ls.f(['-la'].concat(a)));
@@ -343,7 +352,7 @@
     for (const t of a) {
       const k = find(t);
       if (!k) { err('cat: ' + t + ': No such file or directory'); continue; }
-      if (k === '~' || k === '/dev') { err('cat: ' + t + ': Is a directory'); continue; }
+      if (k === '~' || k === '/dev' || k === BLOG) { err('cat: ' + t + ': Is a directory'); continue; }
       if (k === '/dev/null') continue;
       if (k === '/dev/entropy') { await entropyStream(); continue; }
       if (k === RESUME) { show(renderMd(resumeMd())); continue; }
@@ -355,15 +364,17 @@
     const k = find(t);
     if (!k) return err('cd: no such file or directory: ' + t);
     if (k === '/dev') return line({ t: 'cd: permission denied: /dev (ac owns it)', c: 'err' });
+    if (k === BLOG) return openBlog();
     if (k !== '~') return err('cd: not a directory: ' + t);
   });
   def('pwd', 'files', 'print working directory', () => line('/home/' + USER));
   def('tree', 'files', 'show the filesystem', () => {
     line({ t: '.', c: 'dir' });
     const all = files.concat([RESUME]);
+    line([{ t: '\u251c\u2500\u2500 ', c: 'dm' }, blogLink]);
     all.forEach((n, i) => line([{ t: i === all.length - 1 ? '\u2514\u2500\u2500 ' : '\u251c\u2500\u2500 ', c: 'dm' }, { t: n, cmd: 'cat ' + n }]));
     line('');
-    line({ t: '0 directories, ' + all.length + ' files', c: 'dm' });
+    line({ t: '1 directory, ' + all.length + ' files', c: 'dm' });
   });
   def('grep', 'files', 'search everything: grep <text>', (a) => {
     const q = a.filter((x) => x[0] !== '-').join(' ').toLowerCase();
@@ -655,7 +666,7 @@
     line('');
     await typeLine('-=INSUFFICIENT DATA FOR MEANINGFUL ANSWER=-', 'mv', 25);
     line('');
-    line(['Type ', { t: 'help', cmd: 'help' }, ' for a list of available commands']);
+    line(['Type ', { t: 'help', cmd: 'help' }, ' for a list of available commands, or open ', blogLink]);
     line('');
     busy = false;
     skip = false;
@@ -723,7 +734,7 @@
     if (!head.trim()) pool = Object.keys(C).filter((k) => !C[k].h);
     else if (cmdName === 'ssh') pool = socials.map((s) => s.key);
     else if (cmdName === 'man') pool = Array.from(new Set(['multivac'].concat(Object.keys(C).filter((k) => !C[k].h))));
-    else pool = files.concat([RESUME], DEV.map((d) => '/dev/' + d));
+    else pool = files.concat([RESUME, BLOG], DEV.map((d) => '/dev/' + d));
     const cands = pool.filter((k) => k.indexOf(last) === 0);
     if (!cands.length) return;
     if (cands.length === 1) { inp.value = head + cands[0] + ' '; return; }
