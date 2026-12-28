@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="term page">
+<div class="ln"><span class="u">{{ site.Params.user }}@{{ site.Params.host }}</span>:<span class="pa">~/blog</span>$ ls</div>
+{{ range .RegularPages.GroupByDate "2006" }}
+<h2 class="yr">{{ .Key }}</h2>
+<ul class="posts">
+{{ range .Pages }}<li><time class="dm" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+{{ end }}</ul>
+{{ end }}
+<div class="ln nav"><a class="dir" href="{{ "" | relURL }}">cd ~</a></div>
+</div>
+{{ end }}

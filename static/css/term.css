@@ -31,3 +31,19 @@ noscript p,noscript ul{margin:.5rem 0}
 .md2{color:var(--acc);font-weight:700}
 .md3{color:var(--mv);font-weight:700}
 .q{color:var(--dim);font-style:italic}
+.yr{font-size:1em;color:var(--mv);margin:1.4rem 0 .2rem}
+.posts{list-style:none;margin:0;padding:0}
+.posts li{display:grid;grid-template-columns:7ch minmax(0,1fr)}
+.nav{margin-top:2rem}
+.post{overflow-wrap:break-word}
+.post h1{font-size:1.4em;line-height:1.35;color:var(--mv);margin:1.4rem 0 .2rem}
+.post h2,.post h3,.post h4{font-size:1em;color:var(--acc);margin:1.8rem 0 .5rem}
+.post pre{background:var(--code);border-left:2px solid var(--dim);padding:.7rem 1rem;overflow-x:auto}
+.post code{font:inherit;background:var(--code);color:var(--mv)}
+.post pre code{color:var(--fg)}
+.post ol,.post ul{padding-left:4ch}
+.post img{max-width:100%;height:auto}
+.post blockquote{margin:1rem 0;padding-left:2ch;border-left:2px solid var(--dim)}
+.post hr{border:0;border-top:1px solid var(--dim);margin:2rem 0}
+.post table{display:block;overflow-x:auto;border-collapse:collapse}
+.post th,.post td{border:1px solid var(--dim);padding:.2rem 1ch;text-align:left}

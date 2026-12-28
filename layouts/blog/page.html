@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="term page">
+<div class="ln"><span class="u">{{ site.Params.user }}@{{ site.Params.host }}</span>:<span class="pa">~/blog</span>$ cat {{ .File.ContentBaseName }}</div>
+<article class="post">
+<h1>{{ .Title }}</h1>
+<time class="dm" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+{{ if and .Description (ne .Description .Title) }}<p class="brief">{{ .Description }}</p>{{ end }}
+{{ .Content }}
+</article>
+<div class="nav">
+{{ with .PrevInSection }}<div class="ln dm">older: <a href="{{ .RelPermalink }}">{{ .Title }}</a></div>{{ end }}
+{{ with .NextInSection }}<div class="ln dm">newer: <a href="{{ .RelPermalink }}">{{ .Title }}</a></div>{{ end }}
+<div class="ln"><a class="dir" href="{{ "blog/" | relURL }}">cd ~/blog</a></div>
+</div>
+</div>
+{{ end }}

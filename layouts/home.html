@@ -18,7 +18,7 @@
 {{- with $me.social }}
 <ul>{{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}</ul>
 {{- end }}
-<p><a href="{{ "resume.md" | relURL }}">resume</a></p>
+<p><a href="{{ "resume.md" | relURL }}">resume</a> · <a href="{{ "blog/" | relURL }}">blog</a></p>
 </noscript>
 </div>
 <script src="{{ "js/term.js" | relURL }}" defer></script>

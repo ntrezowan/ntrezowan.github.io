@@ -2,7 +2,13 @@ baseURL = "https://ntrezowan.github.io/"
 locale = "en-us"
 title = "newuser@multivac"
 enableRobotsTXT = true
-disableKinds = ["taxonomy", "term", "section", "page", "rss", "sitemap"]
+disableKinds = ["taxonomy", "term", "rss", "sitemap"]
+
+[markup.goldmark.renderer]
+  unsafe = true # old blog posts contain <br> tags
+
+[markup.highlight]
+  codeFences = false
 
 [params]
   description = "Rez Haque's Resume"

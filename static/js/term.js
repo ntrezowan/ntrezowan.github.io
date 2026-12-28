@@ -299,6 +299,7 @@
   });
   files.filter((k) => k !== 'whois').forEach((k) => def(k, 'about', 'cat ' + k, () => show(renderSection(k))));
   def('resume', 'about', 'full resume', () => show(renderMd(resumeMd())));
+  def('blog', 'about', 'old posts, 2007 to 2019', () => line([{ t: 'blog: ', c: 'dm' }, { t: BASE + 'blog/', href: BASE + 'blog/' }, { t: '  (click to open)', c: 'dm' }]));
   def('less', 'files', '', (a) => C.cat.f(a.length ? a : [RESUME]), true);
   def('more', 'files', '', (a) => C.cat.f(a.length ? a : [RESUME]), true);
   def('glow', 'files', '', (a) => C.cat.f(a.length ? a : [RESUME]), true);

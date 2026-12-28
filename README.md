@@ -17,6 +17,8 @@ JavaScript. Everything it prints comes from one data file.
                                   skills, softskills, languages
     layouts/home.resume.md        the Markdown file published at /resume.md
     layouts/404.html              not-found page
+    layouts/blog/                 blog index and post templates
+    content/blog/                 blog posts, published at /blog/ (see "Blog")
     static/js/term.js             the shell; all commands live here
     static/css/term.css           styles
     static/<tool>/                six standalone browser tools (see "Tool pages")
@@ -278,3 +280,15 @@ static/css/term.css. Each tool page has its own font-size rules, all set to 14px
 its own size also gets 14px. Notes also has a
 font-size menu (14px to 18px) that remembers your choice in the browser; its default is 14px.
 Markdown headings in the Notes preview stay relative to that size (h1 is 2x).
+
+## 12. Blog
+
+Posts live in `content/blog/` and are published at `/blog/<file name>/`. A post with images is a
+folder holding `index.md` and its images. The terminal links to the index with the `blog` command.
+
+- Each post has a `draft:` line. `draft: false` publishes it, `draft: true` keeps it and its
+  images off the site. Drafts are still visible to anyone who can read this repository.
+- `description:` is the short brief shown under the post title. It is hidden when it is the same as
+  the title.
+- Preview with drafts included: `hugo server --renderToMemory --buildDrafts`
+- List drafts: `hugo list drafts`
