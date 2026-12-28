@@ -21,6 +21,7 @@ JavaScript. Everything it prints comes from one data file.
     content/blog/                 blog posts, published at /blog/ (see "Blog")
     static/js/term.js             the shell; all commands live here
     static/css/term.css           styles
+    static/<tool>/                six standalone browser tools (see "Tool pages")
     .gitignore                    keeps public/, resources/ and .DS_Store out of git
 
 You normally edit only `data/site.yaml`. Content changes need no code changes.
@@ -154,7 +155,7 @@ build, not this workflow.
 
 Status code, content type and size for every published file. Expect 200 for all of these:
 
-    for p in / /whois.txt /social.txt /work.txt /education.txt /skills.txt /softskills.txt /languages.txt /resume.md /robots.txt /css/term.css /js/term.js /404.html /blog/; do printf '%-18s' "$p"; curl -s -o /dev/null -w '%{http_code}  %{content_type}  %{size_download} bytes\n' "https://ntrezowan.github.io$p"; done
+    for p in / /whois.txt /social.txt /work.txt /education.txt /skills.txt /softskills.txt /languages.txt /resume.md /robots.txt /css/term.css /js/term.js /404.html /notes/ /cli/ /incident/ /runbook/ /snippet/ /config/; do printf '%-18s' "$p"; curl -s -o /dev/null -w '%{http_code}  %{content_type}  %{size_download} bytes\n' "https://ntrezowan.github.io$p"; done
 
 A missing path should return 404 with the custom 404 page:
 
@@ -173,7 +174,21 @@ Leftover checks, all three should print 0:
 To bypass the Pages cache, add a query string, for example
 `curl -s "https://ntrezowan.github.io/whois.txt?x=1"`.
 
-## 7. Roll back to the old site
+## 7. Tool pages
+
+`notes`, `cli`, `incident`, `runbook`, `snippet` and `config` are standalone single-file browser
+tools. They live under `static/` and are published unchanged at `/notes/`, `/cli/`, and so on.
+They are not generated from `data/site.yaml`, and the terminal does not link to them yet.
+
+- Each tool stores its data in the browser's localStorage, which is tied to the site address
+  (`ntrezowan.github.io`) and to one browser. A different browser or device starts empty.
+- They load fonts and scripts from third-party hosts and call `api.github.com` for optional Gist
+  sync. As far as I could tell, the tools keep the Gist token in browser storage, so any
+  third-party script they load could read it. Treat that token as low-trust and limit it to the
+  `gist` scope.
+- Do not use them as a secret store.
+
+## 8. Roll back to the old site
 
 The previous site, a Hugo site built with the terminalcv theme and committed as built HTML, is
 saved as a mirror of the old repository at `~/work/ntrezowan.github.io-backup.git` (last commit
@@ -185,7 +200,7 @@ you mean to.
 Then set Settings > Pages > Source back to "Deploy from a branch" so the old files are served.
 The backup is local to your Mac; keep it until you are sure you do not need it.
 
-## 8. Troubleshooting
+## 9. Troubleshooting
 
 **`hugo: command not found` in Terminal.** Hugo is not installed, or the shell has not picked up
 Homebrew. Run `brew install hugo`, then open a new Terminal window.
@@ -222,7 +237,10 @@ Change it in Settings > Branches, push, then restore it.
 **A red run named "pages build and deployment" with `jekyll` in the log.** Pages Source is still
 "Deploy from a branch". Set it to GitHub Actions (section 5).
 
-## 9. Quick reference
+**A tool page returns 404.** Its folder is missing from `static/`. Each tool needs
+`static/<name>/index.html`.
+
+## 10. Quick reference
 
 Start the preview:
 
@@ -243,21 +261,27 @@ Stop a running preview:
 
     pkill -x hugo
 
-## 10. Font
+## 11. Font
 
-The whole site uses IBM Plex Mono, linked from Google Fonts (weights 400, 700 and 400 italic). If
-Google Fonts is unreachable, the font stack falls back to the system monospace font (SF Mono,
-Menlo, Consolas).
+The whole site uses IBM Plex Mono, linked from Google Fonts (weights 400, 700 and 400 italic on the
+terminal page; the tool pages request their own weights). If Google Fonts is unreachable, the font
+stack falls back to the system monospace font (SF Mono, Menlo, Consolas).
 
-- The link tags are in layouts/baseof.html and the font stack is the first `font:` rule in
-  static/css/term.css.
+- Terminal page and 404: the link tags are in layouts/baseof.html and the font stack is the first
+  `font:` rule in static/css/term.css.
+- Tool pages: each static/<tool>/index.html has its own Google Fonts link and font-family rules.
+  Notes keeps Inter for its "Normal" mode and uses IBM Plex Mono for "Mono" mode.
 - Box-drawing and block characters (used by tree, skills bars and neofetch) may not be included in
   Google's IBM Plex Mono files. If they are not, the browser draws them with the fallback
   monospace font; check that columns still line up after any font change.
 
-Text size: 14px, set once in the first `font:` rule of static/css/term.css.
+Text size: 14px everywhere. The terminal page sets it once, in the first `font:` rule of
+static/css/term.css. Each tool page has its own font-size rules, all set to 14px, plus a `body` rule so anything without
+its own size also gets 14px. Notes also has a
+font-size menu (14px to 18px) that remembers your choice in the browser; its default is 14px.
+Markdown headings in the Notes preview stay relative to that size (h1 is 2x).
 
-## 11. Blog
+## 12. Blog
 
 Posts live in `content/blog/` and are published at `/blog/<file name>/`. A post with images is a
 folder holding `index.md` and its images. In the terminal it is the folder
